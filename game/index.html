@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senja Clash — Two-Player Fighting Game</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #160a1e; height: 100%; overflow: hidden; }
+  #wrap { display: flex; align-items: center; justify-content: center; height: 100vh; }
+  canvas { width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); display: block; background: #1a0b26; box-shadow: 0 0 60px #000; }
+  #err { display: none; }
+</style>
+<script>
+  // Error trap for headless play-testing: any runtime error lands in #err.
+  window.addEventListener('error', function (e) {
+    var d = document.getElementById('err');
+    if (d) { d.textContent += 'ERROR: ' + e.message + ' @' + (e.filename || '') + ':' + (e.lineno || '') + ';'; d.style.display = 'block'; }
+  });
+</script>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="1280" height="720"></canvas></div>
+<div id="err"></div>
+<script src="src/config.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/input.js"></script>
+<script src="src/fighters.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
